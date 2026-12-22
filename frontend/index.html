@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusConnect: discover campus events, register in one tap and never miss an opportunity.">
+  <title>CampusConnect | Your campus, your vibe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#home" class="logo"><span class="logo-dot">✦</span> CampusConnect</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#events">Events</a>
+      <a href="#mine" data-show="user">My Registrations</a>
+      <a href="#manage" data-show="admin">Manage Events</a>
+      <a href="#about">Why us</a>
+      <div class="auth-area">
+        <button class="btn btn-white btn-sm" id="loginBtn" data-show="guest">Log in</button>
+        <button class="btn btn-lime btn-sm" id="signupBtn" data-show="guest">Sign up</button>
+        <span class="user-box" data-show="user">
+          <span class="user-name" id="userName"></span>
+          <span class="role-badge" id="roleBadge" data-show="admin">Admin</span>
+          <button class="btn btn-white btn-sm" id="logoutBtn">Log out</button>
+        </span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="pill">🔥 Your campus, your vibe</p>
+        <h1>Discover what's <span class="hl hl-lime">happening</span> on campus</h1>
+        <p class="lead">Hackathons, workshops, fests and internships. Browse, register in one tap and keep track of everything you signed up for.</p>
+        <div class="btn-row">
+          <a href="#events" class="btn btn-pink">Explore Events →</a>
+          <button class="btn btn-white" id="heroSignup" data-show="guest">Create free account</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sticker s1">🚀 Hackathon<br><small>48 hrs · Jan 18</small></div>
+        <div class="sticker s2">🎤 Open Mic<br><small>Fri · 6 PM</small></div>
+        <div class="sticker s3">💼 Internship<br><small>Applications open</small></div>
+        <div class="blob"></div>
+      </div>
+    </section>
+
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee">
+        <div class="marquee-track">
+          <span>HACKATHONS ✦ WORKSHOPS ✦ FESTS ✦ INTERNSHIPS ✦ CLUBS ✦ COMPETITIONS ✦</span>
+          <span>HACKATHONS ✦ WORKSHOPS ✦ FESTS ✦ INTERNSHIPS ✦ CLUBS ✦ COMPETITIONS ✦</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="events">
+      <div class="section-heading">
+        <div>
+          <p class="pill pill-purple">Don't miss out</p>
+          <h2>Upcoming Events</h2>
+        </div>
+        <div class="chips" role="group" aria-label="Filter events">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="tech">Tech</button>
+          <button class="chip" data-filter="learning">Learning</button>
+          <button class="chip" data-filter="fun">Fun</button>
+        </div>
+      </div>
+      <p class="status" id="status" role="status">Loading events…</p>
+      <div class="event-grid" id="eventGrid"></div>
+    </section>
+
+    <section class="section" id="mine" data-show="user">
+      <div class="section-heading">
+        <div>
+          <p class="pill pill-pink">Just for you</p>
+          <h2>My Registrations</h2>
+        </div>
+      </div>
+      <p class="status" id="mineStatus" role="status"></p>
+      <div class="event-grid" id="mineGrid"></div>
+    </section>
+
+    <section class="section" id="manage" data-show="admin">
+      <div class="section-heading">
+        <div>
+          <p class="pill pill-pink">Organisers</p>
+          <h2 id="formTitle">Add an Event</h2>
+        </div>
+      </div>
+      <div class="form-card">
+        <form id="eventForm" novalidate>
+          <div class="field">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" maxlength="80" placeholder="e.g. Robotics Expo" required>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category" required>
+                <option value="tech">Tech</option>
+                <option value="learning">Learning</option>
+                <option value="fun">Fun</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="venue">Venue</label>
+            <input id="venue" name="venue" type="text" maxlength="80" placeholder="e.g. Seminar Hall" required>
+          </div>
+          <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="3" maxlength="300" placeholder="What's the event about? (10-300 characters)" required></textarea>
+          </div>
+          <ul class="form-errors" id="formErrors" role="alert"></ul>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-lime" id="submitBtn">Add Event ✦</button>
+            <button type="button" class="btn btn-white" id="cancelBtn" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading">
+        <div>
+          <p class="pill pill-purple">Why CampusConnect</p>
+          <h2>Campus life, minus the chaos</h2>
+        </div>
+      </div>
+      <div class="opp-grid">
+        <div class="opp o1"><h3>😵 The problem</h3><p>Event posters, WhatsApp forwards and notice boards mean students miss hackathons, workshops and internship drives.</p></div>
+        <div class="opp o2"><h3>⚡ One place</h3><p>Every event and opportunity in one feed. Sign in, register in a tap and track your own registrations.</p></div>
+        <div class="opp o3"><h3>📊 For organisers</h3><p>Admins publish events and see exactly who registered, so planning seats and sessions gets easy.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <a href="#home" class="logo logo-light"><span class="logo-dot">✦</span> CampusConnect</a>
+    <p>Connecting students with opportunities.</p>
+    <p class="mail">hello@campusconnect.example</p>
+    <p class="copy">© 2027 CampusConnect. All rights reserved.</p>
+  </footer>
+
+  <!-- Login / Sign up dialog -->
+  <dialog id="authDialog" aria-labelledby="authTitle">
+    <div class="dialog-head">
+      <h2 id="authTitle">Welcome back</h2>
+      <button class="dialog-close" id="authClose" aria-label="Close">✕</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-mode="login" role="tab">Log in</button>
+      <button class="tab" data-mode="register" role="tab">Sign up</button>
+    </div>
+    <form id="authForm" novalidate>
+      <div class="field" id="nameField" hidden>
+        <label for="authName">Full name</label>
+        <input id="authName" type="text" maxlength="60" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" maxlength="254" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" maxlength="72" autocomplete="current-password" required>
+        <small class="hint" id="pwHint" hidden>At least 8 characters, with a letter and a number.</small>
+      </div>
+      <ul class="form-errors" id="authErrors" role="alert"></ul>
+      <button type="submit" class="btn btn-pink" id="authSubmit">Log in</button>
+    </form>
+  </dialog>
+
+  <!-- Attendees dialog (admin) -->
+  <dialog id="attDialog" aria-labelledby="attTitle">
+    <div class="dialog-head">
+      <h2 id="attTitle">Attendees</h2>
+      <button class="dialog-close" id="attClose" aria-label="Close">✕</button>
+    </div>
+    <ul class="att-list" id="attList"></ul>
+  </dialog>
+
+  <div class="toast-pop" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

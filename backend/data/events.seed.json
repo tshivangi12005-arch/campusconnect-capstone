@@ -1,0 +1,8 @@
+[
+  { "title": "Campus Hackathon 2027", "category": "tech", "date": "2027-01-18", "venue": "Main Auditorium", "description": "Team up, build something wild and win prizes." },
+  { "title": "Career Development Workshop", "category": "learning", "date": "2027-01-24", "venue": "Seminar Hall", "description": "Resume glow-up, interview prep and LinkedIn tips." },
+  { "title": "Open Mic Night", "category": "fun", "date": "2027-01-30", "venue": "Open Amphitheatre", "description": "Sing, rap, stand-up or just vibe in the crowd." },
+  { "title": "AI & Cyber Talk", "category": "tech", "date": "2027-02-02", "venue": "Innovation Centre", "description": "Industry folks share how to break into tech." },
+  { "title": "Git & GitHub Bootcamp", "category": "learning", "date": "2027-02-08", "venue": "Computer Lab 2", "description": "Hands-on session. Ship your first repo." },
+  { "title": "Techno-Cultural Fest", "category": "fun", "date": "2027-02-14", "venue": "Campus Ground", "description": "Music, games, food stalls and good energy." }
+]
