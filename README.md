@@ -1,7 +1,7 @@
 # CampusConnect: Campus Events and Opportunities Platform
 
 > **Live demo:** https://campusconnect-capstone.onrender.com (free tier: the first load can take about 50 seconds to wake up)
-> **Repository:** 
+> **Repository:** https://github.com/tshivangi12005-arch/campusconnect-capstone
 
 A full-stack web application where students discover campus events, hackathons, workshops and internship drives, sign in, register in one tap and track **their own** registrations. Organisers (admins) publish events and see who registered.
 
